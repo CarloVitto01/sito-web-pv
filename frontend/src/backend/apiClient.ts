@@ -170,7 +170,11 @@ export async function openAuthedFile(path: string, filename?: string, isRetry = 
     const a = document.createElement("a");
     a.href = url;
     a.download = filename;
+    // Alcuni browser (Firefox) non avviano il download se l'elemento non e' nel DOM al click,
+    // e falliscono in silenzio (nessun errore, nessun effetto visibile).
+    document.body.appendChild(a);
     a.click();
+    a.remove();
   } else {
     window.open(url, "_blank");
   }
