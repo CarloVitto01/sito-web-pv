@@ -10,15 +10,15 @@ export default defineConfig({
     port: 3000,
     strictPort: true,
     proxy: {
-      // FE locale + BE online: inoltra le chiamate /api al backend di produzione,
-      // evitando problemi di CORS (il browser vede tutto come same-origin su localhost).
+      // Inoltra le chiamate /api al backend LOCALE (cd backend && mvn spring-boot:run, porta 8080),
+      // che usa il database locale: in sviluppo non si toccano i dati veri.
+      // Per provare contro la produzione (sconsigliato): API_PROXY_TARGET=https://api.photoandvision.it npm run dev
       "/api": {
-        target: "https://api.photoandvision.it",
+        target: process.env.API_PROXY_TARGET ?? "http://localhost:8080",
         changeOrigin: true,
         secure: true,
-        // Il backend valida rigidamente l'header Origin (whitelist CORS di produzione, non
-        // include localhost). Lo rimuoviamo dalla richiesta inoltrata: senza Origin, Spring
-        // non la considera nemmeno una richiesta cross-origin e la lascia passare.
+        // Senza Origin, Spring non la considera una richiesta cross-origin e la lascia passare
+        // (serve anche quando il target è la produzione, la cui whitelist CORS non include localhost).
         configure: (proxy) => {
           proxy.on("proxyReq", (proxyReq) => {
             proxyReq.removeHeader("origin");
