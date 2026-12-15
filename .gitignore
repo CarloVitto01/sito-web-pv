@@ -1,2 +1,7 @@
 # Ignora repo-wide: le ignore specifiche di frontend/ e backend/ sono nei rispettivi .gitignore
 .DS_Store
+
+# file con password e token: mai su git
+.env
+.env.*
+!.env.example

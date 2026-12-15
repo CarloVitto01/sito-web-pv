@@ -31,8 +31,8 @@ server:
 
 paypal:
   base-url: ${PAYPAL_BASE_URL:https://api-m.sandbox.paypal.com}
-  clientId: ${PAYPAL_CLIENT_ID:AUl4T93BPBjSUm2840NDGmSkKz4I2f0mQy5R0nsHUtn0pRkvc6UOMOiXOOEudfRaODYy9WTpEx64OETY}
-  clientSecret: ${PAYPAL_CLIENT_SECRET:EFvH1IfjIAGYtVY4ocFB0KQvHY89YgPhgPK36T_2YakOw4vubZ80rBI1_xB3ZZ42-7HbtSzMzkVH1ygL}
+  clientId: ${PAYPAL_CLIENT_ID:}
+  clientSecret: ${PAYPAL_CLIENT_SECRET:}
 
 app:
   # ==== Autenticazione ====
@@ -58,8 +58,8 @@ app:
   # ==== Notifiche Telegram (opzionali: se assenti, la notifica viene solo loggata) ====
   telegram:
     a4:
-      token: ${TELEGRAM_A4_TOKEN:"8854036336:AAGnRt4YujYlX8c8HGsSahvEZqpKsBx6pDw"}
+      token: ${TELEGRAM_A4_TOKEN:}
       chat-id: ${TELEGRAM_A4_CHAT_ID:"-1001877391096"}
     a3:
-      token: ${TELEGRAM_A3_TOKEN:"8720981130:AAGc2_MxDZNAtujMAvGbYVxQxGb7M4ZuINA"}
+      token: ${TELEGRAM_A3_TOKEN:}
       chat-id: ${TELEGRAM_A3_CHAT_ID:"-1002762822730"}
