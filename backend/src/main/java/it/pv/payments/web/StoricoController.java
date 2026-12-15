@@ -30,19 +30,19 @@ public class StoricoController {
     }
 
     @PostMapping("/{id}/freeze")
-    public OrderResponse freeze(@PathVariable String id) {
+    public OrderResponse freeze(@PathVariable("id") String id) {
         accessGuard.requirePage("storicoDati");
         return storicoService.freezeWithBreakdown(id);
     }
 
     @PatchMapping("/{id}/manual-adjustment")
-    public OrderResponse manualAdjustment(@PathVariable String id, @RequestBody ManualAdjustmentRequest req) {
+    public OrderResponse manualAdjustment(@PathVariable("id") String id, @RequestBody ManualAdjustmentRequest req) {
         accessGuard.requirePage("storicoDati");
         return orderService.applyManualAdjustment(id, req);
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable String id) {
+    public void delete(@PathVariable("id") String id) {
         accessGuard.requirePage("storicoDati");
         orderService.deleteOrder(id);
     }

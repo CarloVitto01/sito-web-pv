@@ -44,7 +44,7 @@ public class OrderController {
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable String id) {
+    public void delete(@PathVariable("id") String id) {
         var order = orderService.findEntity(id).orElseThrow();
         accessGuard.requirePage("A4".equalsIgnoreCase(order.getTipo()) ? "gestionaleA4" : "gestionaleA3");
         orderService.deleteOrder(id);

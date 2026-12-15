@@ -32,13 +32,13 @@ public class UserAdminController {
     }
 
     @PatchMapping("/{id}/role")
-    public UserSummary changeRole(@PathVariable String id, @RequestBody ChangeRoleRequest req) {
+    public UserSummary changeRole(@PathVariable("id") String id, @RequestBody ChangeRoleRequest req) {
         accessGuard.requirePage("utentiGestionale");
         return toSummary(userAdminService.changeRole(id, req.ruolo()));
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable String id) {
+    public void delete(@PathVariable("id") String id) {
         accessGuard.requirePage("utentiGestionale");
         userAdminService.delete(id);
     }

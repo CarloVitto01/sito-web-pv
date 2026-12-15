@@ -19,7 +19,7 @@ public class PaypalController {
         return checkout.create(body.localOrderId(), CurrentUser.get().userId());
     }
     @PostMapping("/reconcile/{id}")
-    public Map<String, String> reconcile(@PathVariable String id) {
+    public Map<String, String> reconcile(@PathVariable("id") String id) {
         return checkout.reconcile(id, CurrentUser.get().userId());
     }
     @PostMapping("/capture-order")

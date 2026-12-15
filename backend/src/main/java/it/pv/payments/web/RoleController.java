@@ -29,13 +29,13 @@ public class RoleController {
     }
 
     @PutMapping("/{name}")
-    public Role upsert(@PathVariable String name, @RequestBody UpsertRoleRequest req) {
+    public Role upsert(@PathVariable("name") String name, @RequestBody UpsertRoleRequest req) {
         accessGuard.requirePage("gestione-accessi");
         return roleService.upsert(name, req.pageAccess());
     }
 
     @DeleteMapping("/{name}")
-    public void delete(@PathVariable String name) {
+    public void delete(@PathVariable("name") String name) {
         accessGuard.requirePage("gestione-accessi");
         roleService.delete(name);
     }

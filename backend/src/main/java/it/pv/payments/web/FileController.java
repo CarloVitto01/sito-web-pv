@@ -50,13 +50,13 @@ public class FileController {
     }
 
     @PutMapping("/upload/{sessionId}/chunk/{index}")
-    public void uploadChunk(@PathVariable String sessionId, @PathVariable int index,
+    public void uploadChunk(@PathVariable("sessionId") String sessionId, @PathVariable("index") int index,
                              jakarta.servlet.http.HttpServletRequest request) throws IOException {
         fileStorageService.saveChunk(sessionId, CurrentUser.get().userId(), index, request.getInputStream());
     }
 
     @PostMapping("/upload/{sessionId}/complete")
-    public Map<String, String> complete(@PathVariable String sessionId) {
+    public Map<String, String> complete(@PathVariable("sessionId") String sessionId) {
         String userLabel = CurrentUser.get().userId();
         String path = fileStorageService.completeUpload(sessionId, userLabel);
         return Map.of("storagePath", path);
@@ -71,8 +71,8 @@ public class FileController {
      */
     @GetMapping("/download/{orderFileId}")
     @Transactional(readOnly = true)
-    public ResponseEntity<FileSystemResource> download(@PathVariable Long orderFileId,
-                                                         @RequestParam(required = false) String token) {
+    public ResponseEntity<FileSystemResource> download(@PathVariable("orderFileId") Long orderFileId,
+                                                         @RequestParam(name = "token", required = false) String token) {
         OrderFile file = orderFileRepository.findById(orderFileId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "File non trovato"));
 

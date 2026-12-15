@@ -59,7 +59,7 @@ app:
   telegram:
     a4:
       token: ${TELEGRAM_A4_TOKEN:}
-      chat-id: ${TELEGRAM_A4_CHAT_ID:"-1001877391096"}
+      chat-id: ${TELEGRAM_A4_CHAT_ID:}
     a3:
       token: ${TELEGRAM_A3_TOKEN:}
-      chat-id: ${TELEGRAM_A3_CHAT_ID:"-1002762822730"}
+      chat-id: ${TELEGRAM_A3_CHAT_ID:}

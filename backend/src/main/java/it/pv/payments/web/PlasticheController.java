@@ -32,7 +32,7 @@ public class PlasticheController {
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
+    public void delete(@PathVariable("id") Long id) {
         accessGuard.requirePage("plastiche");
         plasticaColorService.delete(id);
     }
